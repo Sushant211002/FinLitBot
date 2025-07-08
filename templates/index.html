@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FinLitBot - Financial Literacy AI</title>
+</head>
+<body>
+    <h1>FinLitBot</h1>
+    <form method="post" action="/chat">
+        <input type="hidden" name="user_id" value="{{ user_id or 'user1' }}">
+        <input type="text" name="message" placeholder="Ask a financial question..." required>
+        <button type="submit">Send</button>
+    </form>
+    <div>
+        <h2>Chat</h2>
+        <ul>
+            {% for msg in chat %}
+                <li><b>{{ msg.role }}:</b> {{ msg.content }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>
